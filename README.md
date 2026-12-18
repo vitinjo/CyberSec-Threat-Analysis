@@ -31,8 +31,8 @@ Projeto de análise de dados sobre 10.000 eventos de rede rotulados (tráfego be
 Requer Python 3.10 ou superior.
 
 ```bash
-git clone https://github.com/<seu-usuario>/cybersecurity-threat-analysis.git
-cd cybersecurity-threat-analysis
+git clone https://github.com/vitinjo/CyberSec-Threat-Analysis.git
+cd CyberSec-Threat-Analysis
 python -m venv .venv
 ```
 
