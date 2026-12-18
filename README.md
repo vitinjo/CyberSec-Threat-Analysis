@@ -54,4 +54,4 @@ Python · pandas · matplotlib · DuckDB (SQL) · Jupyter
 
 ## Autor
 
-Vitor Bittencourt dos Santos · [LinkedIn]https://www.linkedin.com/in/vitor-bittencourt-5240992a8/
+Vitor Bittencourt dos Santos · [LinkedIn] https://www.linkedin.com/in/vitor-bittencourt-5240992a8/
