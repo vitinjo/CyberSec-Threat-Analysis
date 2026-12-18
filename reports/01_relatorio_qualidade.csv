@@ -1,0 +1,17 @@
+verificação,linhas afetadas,% da base,status
+Linhas totalmente duplicadas,0,0.0,OK
+Duplicadas ignorando o timestamp,0,0.0,OK
+Porta fora de 0–65535,0,0.0,OK
+Bytes negativos,0,0.0,OK
+Protocolo fora de TCP/UDP/ICMP,0,0.0,OK
+label diferente de 0/1,0,0.0,OK
+IP de origem ou destino inválido,0,0.0,OK
+label incoerente com attack_type,0,0.0,OK
+IP de origem multicast (impossível),661,6.61,Problema
+IP de origem reservado/loopback/link-local,666,6.66,Problema
+IP de destino reservado/loopback/link-local,698,6.98,Problema
+"Marcado como interno, mas origem e destino públicos",1522,15.22,Problema
+ICMP com porta preenchida,325,3.25,Problema
+ICMP com URL,202,2.02,Problema
+URL em porta não-web (fora de 80/443),5392,53.92,Atenção
+User-agent de ferramenta de ataque rotulado como benigno,175,1.75,Atenção
