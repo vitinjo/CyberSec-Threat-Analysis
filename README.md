@@ -7,7 +7,7 @@ Projeto de análise de dados sobre 10.000 eventos de rede rotulados (tráfego be
 ## Status
 
 - [x] **Etapa 1:** estrutura do projeto e auditoria de qualidade dos dados
-- [ ] **Etapa 2:** análise exploratória com SQL (DuckDB)
+- [x] **Etapa 2:** análise exploratória com SQL (DuckDB)
 - [ ] **Etapa 3:** regras de detecção e métricas (precisão, recall, alertas falsos por dia)
 - [ ] **Etapa 4:** dashboard e conclusões finais
 
@@ -24,6 +24,18 @@ Projeto de análise de dados sobre 10.000 eventos de rede rotulados (tráfego be
   - cada IP aparece uma única vez, o que impede análises por origem, como o ranking de atacantes.
 
 ![Tipos de ataque](reports/figures/01_tipos_de_ataque.png)
+
+**Etapa 2: análise exploratória com SQL** ([notebook](notebooks/02_eda.ipynb) · [consultas](sql/02_eda.sql))
+
+- **Quatro sinais simples cobrem 7 dos 9 tipos de ataque:**
+  - SQL injection, XSS e command injection vêm **100% de ferramentas ou scripts**, nunca de navegador;
+  - **100% dos port-scans** miram portas fora dos 10 serviços comuns;
+  - **DDoS** envia em mediana 6,4 MB por evento, cerca de **290 vezes** o tráfego normal;
+  - **brute-force (80%)** e **credential stuffing (75%)** saem de portas de origem abaixo de 1024, um artefato do dataset sintético, já que ataques reais usam portas efêmeras.
+- **Todo sinal também aparece no tráfego benigno** (de 1% a 19% dos eventos), o que antecipa alarmes falsos.
+- **Protocolo, horário e a flag de tráfego interno não diferenciam** ataques; **exploit-attempt e C2** não se destacam em nenhum sinal.
+
+![Matriz de sinais](reports/figures/02_matriz_de_sinais.png)
 
 
 ## Como executar o projeto
@@ -54,4 +66,4 @@ Python · pandas · matplotlib · DuckDB (SQL) · Jupyter
 
 ## Autor
 
-Vitor Bittencourt dos Santos · [LinkedIn] https://www.linkedin.com/in/vitor-bittencourt-5240992a8/
+Vitor Bittencourt dos Santos · [LinkedIn](https://www.linkedin.com/in/vitor-bittencourt-5240992a8/)
